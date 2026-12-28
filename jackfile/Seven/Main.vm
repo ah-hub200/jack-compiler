@@ -1,0 +1,13 @@
+// function Main.main
+function Main.main 0
+    // do printInt (ligne 12)
+    push constant 1
+    push constant 2
+    push constant 3
+    call Math.multiply 2
+    add
+    call Output.printInt 1
+    pop temp 0
+    // return (ligne 13)
+    push constant 0
+    return

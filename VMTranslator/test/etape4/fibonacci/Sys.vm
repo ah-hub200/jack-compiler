@@ -1,0 +1,6 @@
+// Attendu : fibo(10) = 55 dans RAM[261], SP = 262
+function Sys.init 0
+push constant 10
+call Main.fibo 1
+label FIN
+goto FIN

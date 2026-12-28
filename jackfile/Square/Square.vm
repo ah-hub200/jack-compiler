@@ -1,0 +1,375 @@
+// constructor Square.new
+function Square.new 0
+    // this = un nouvel objet, avec une case par field
+    push constant 3
+    call Memory.alloc 1
+    pop pointer 0
+    // let x (ligne 15)
+    push argument 0
+    pop this 0
+    // let y (ligne 16)
+    push argument 1
+    pop this 1
+    // let size (ligne 17)
+    push argument 2
+    pop this 2
+    // do draw (ligne 18)
+    push pointer 0
+    call Square.draw 1
+    pop temp 0
+    // return (ligne 19)
+    push pointer 0
+    return
+// method Square.dispose
+function Square.dispose 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do deAlloc (ligne 24)
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    // return (ligne 25)
+    push constant 0
+    return
+// method Square.draw
+function Square.draw 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do setColor (ligne 31)
+    push constant 0
+    not
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 32)
+    push this 0
+    push this 1
+    push this 0
+    push this 2
+    add
+    push this 1
+    push this 2
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    // return (ligne 33)
+    push constant 0
+    return
+// method Square.erase
+function Square.erase 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do setColor (ligne 39)
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 40)
+    push this 0
+    push this 1
+    push this 0
+    push this 2
+    add
+    push this 1
+    push this 2
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    // return (ligne 41)
+    push constant 0
+    return
+// method Square.incSize
+function Square.incSize 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // if (ligne 46)
+    push this 1
+    push this 2
+    add
+    push constant 254
+    lt
+    push this 0
+    push this 2
+    add
+    push constant 510
+    lt
+    and
+    if-goto IF_TRUE1
+    goto IF_FALSE1
+    label IF_TRUE1
+    // do erase (ligne 47)
+    push pointer 0
+    call Square.erase 1
+    pop temp 0
+    // let size (ligne 48)
+    push this 2
+    push constant 2
+    add
+    pop this 2
+    // do draw (ligne 49)
+    push pointer 0
+    call Square.draw 1
+    pop temp 0
+    label IF_FALSE1
+    // return (ligne 51)
+    push constant 0
+    return
+// method Square.decSize
+function Square.decSize 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // if (ligne 56)
+    push this 2
+    push constant 2
+    gt
+    if-goto IF_TRUE2
+    goto IF_FALSE2
+    label IF_TRUE2
+    // do erase (ligne 57)
+    push pointer 0
+    call Square.erase 1
+    pop temp 0
+    // let size (ligne 58)
+    push this 2
+    push constant 2
+    sub
+    pop this 2
+    // do draw (ligne 59)
+    push pointer 0
+    call Square.draw 1
+    pop temp 0
+    label IF_FALSE2
+    // return (ligne 61)
+    push constant 0
+    return
+// method Square.moveUp
+function Square.moveUp 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // if (ligne 66)
+    push this 1
+    push constant 1
+    gt
+    if-goto IF_TRUE3
+    goto IF_FALSE3
+    label IF_TRUE3
+    // do setColor (ligne 68)
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 69)
+    push this 0
+    push this 1
+    push this 2
+    add
+    push constant 1
+    sub
+    push this 0
+    push this 2
+    add
+    push this 1
+    push this 2
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    // let y (ligne 70)
+    push this 1
+    push constant 2
+    sub
+    pop this 1
+    // do setColor (ligne 72)
+    push constant 0
+    not
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 73)
+    push this 0
+    push this 1
+    push this 0
+    push this 2
+    add
+    push this 1
+    push constant 1
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    label IF_FALSE3
+    // return (ligne 75)
+    push constant 0
+    return
+// method Square.moveDown
+function Square.moveDown 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // if (ligne 80)
+    push this 1
+    push this 2
+    add
+    push constant 254
+    lt
+    if-goto IF_TRUE4
+    goto IF_FALSE4
+    label IF_TRUE4
+    // do setColor (ligne 81)
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 82)
+    push this 0
+    push this 1
+    push this 0
+    push this 2
+    add
+    push this 1
+    push constant 1
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    // let y (ligne 83)
+    push this 1
+    push constant 2
+    add
+    pop this 1
+    // do setColor (ligne 84)
+    push constant 0
+    not
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 85)
+    push this 0
+    push this 1
+    push this 2
+    add
+    push constant 1
+    sub
+    push this 0
+    push this 2
+    add
+    push this 1
+    push this 2
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    label IF_FALSE4
+    // return (ligne 87)
+    push constant 0
+    return
+// method Square.moveLeft
+function Square.moveLeft 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // if (ligne 92)
+    push this 0
+    push constant 1
+    gt
+    if-goto IF_TRUE5
+    goto IF_FALSE5
+    label IF_TRUE5
+    // do setColor (ligne 93)
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 94)
+    push this 0
+    push this 2
+    add
+    push constant 1
+    sub
+    push this 1
+    push this 0
+    push this 2
+    add
+    push this 1
+    push this 2
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    // let x (ligne 95)
+    push this 0
+    push constant 2
+    sub
+    pop this 0
+    // do setColor (ligne 96)
+    push constant 0
+    not
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 97)
+    push this 0
+    push this 1
+    push this 0
+    push constant 1
+    add
+    push this 1
+    push this 2
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    label IF_FALSE5
+    // return (ligne 99)
+    push constant 0
+    return
+// method Square.moveRight
+function Square.moveRight 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // if (ligne 104)
+    push this 0
+    push this 2
+    add
+    push constant 510
+    lt
+    if-goto IF_TRUE6
+    goto IF_FALSE6
+    label IF_TRUE6
+    // do setColor (ligne 105)
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 106)
+    push this 0
+    push this 1
+    push this 0
+    push constant 1
+    add
+    push this 1
+    push this 2
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    // let x (ligne 107)
+    push this 0
+    push constant 2
+    add
+    pop this 0
+    // do setColor (ligne 108)
+    push constant 0
+    not
+    call Screen.setColor 1
+    pop temp 0
+    // do drawRectangle (ligne 109)
+    push this 0
+    push this 2
+    add
+    push constant 1
+    sub
+    push this 1
+    push this 0
+    push this 2
+    add
+    push this 1
+    push this 2
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    label IF_FALSE6
+    // return (ligne 111)
+    push constant 0
+    return

@@ -1,0 +1,4 @@
+// Attendu : RAM[256] = 15, SP = 257
+push constant 7
+push constant 8
+add

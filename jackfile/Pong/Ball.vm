@@ -1,0 +1,558 @@
+// constructor Ball.new
+function Ball.new 0
+    // this = un nouvel objet, avec une case par field
+    push constant 15
+    call Memory.alloc 1
+    pop pointer 0
+    // let x (ligne 26)
+    push argument 0
+    pop this 0
+    // let y (ligne 27)
+    push argument 1
+    pop this 1
+    // let leftWall (ligne 28)
+    push argument 2
+    pop this 10
+    // let rightWall (ligne 29)
+    push argument 3
+    push constant 6
+    sub
+    pop this 11
+    // let topWall (ligne 30)
+    push argument 4
+    pop this 12
+    // let bottomWall (ligne 31)
+    push argument 5
+    push constant 6
+    sub
+    pop this 13
+    // let wall (ligne 32)
+    push constant 0
+    pop this 14
+    // do show (ligne 33)
+    push pointer 0
+    call Ball.show 1
+    pop temp 0
+    // return (ligne 34)
+    push pointer 0
+    return
+// method Ball.dispose
+function Ball.dispose 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do deAlloc (ligne 39)
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    // return (ligne 40)
+    push constant 0
+    return
+// method Ball.show
+function Ball.show 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do setColor (ligne 45)
+    push constant 0
+    not
+    call Screen.setColor 1
+    pop temp 0
+    // do draw (ligne 46)
+    push pointer 0
+    call Ball.draw 1
+    pop temp 0
+    // return (ligne 47)
+    push constant 0
+    return
+// method Ball.hide
+function Ball.hide 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do setColor (ligne 52)
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    // do draw (ligne 53)
+    push pointer 0
+    call Ball.draw 1
+    pop temp 0
+    // return (ligne 54)
+    push constant 0
+    return
+// method Ball.draw
+function Ball.draw 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do drawRectangle (ligne 59)
+    push this 0
+    push this 1
+    push this 0
+    push constant 5
+    add
+    push this 1
+    push constant 5
+    add
+    call Screen.drawRectangle 4
+    pop temp 0
+    // return (ligne 60)
+    push constant 0
+    return
+// method Ball.getLeft
+function Ball.getLeft 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // return (ligne 65)
+    push this 0
+    return
+// method Ball.getRight
+function Ball.getRight 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // return (ligne 70)
+    push this 0
+    push constant 5
+    add
+    return
+// method Ball.setDestination
+function Ball.setDestination 3
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // let lengthx (ligne 76)
+    push argument 1
+    push this 0
+    sub
+    pop this 2
+    // let lengthy (ligne 77)
+    push argument 2
+    push this 1
+    sub
+    pop this 3
+    // let dx (ligne 78)
+    push this 2
+    call Math.abs 1
+    pop local 0
+    // let dy (ligne 79)
+    push this 3
+    call Math.abs 1
+    pop local 1
+    // let invert (ligne 80)
+    push local 0
+    push local 1
+    lt
+    pop this 7
+    // if (ligne 82)
+    push this 7
+    if-goto IF_TRUE1
+    goto IF_FALSE1
+    label IF_TRUE1
+    // let temp (ligne 83)
+    push local 0
+    pop local 2
+    // let dx (ligne 84)
+    push local 1
+    pop local 0
+    // let dy (ligne 85)
+    push local 2
+    pop local 1
+    // let positivex (ligne 86)
+    push this 1
+    push argument 2
+    lt
+    pop this 8
+    // let positivey (ligne 87)
+    push this 0
+    push argument 1
+    lt
+    pop this 9
+    goto IF_END1
+    label IF_FALSE1
+    // let positivex (ligne 90)
+    push this 0
+    push argument 1
+    lt
+    pop this 8
+    // let positivey (ligne 91)
+    push this 1
+    push argument 2
+    lt
+    pop this 9
+    label IF_END1
+    // let d (ligne 94)
+    push constant 2
+    push local 1
+    call Math.multiply 2
+    push local 0
+    sub
+    pop this 4
+    // let straightD (ligne 95)
+    push constant 2
+    push local 1
+    call Math.multiply 2
+    pop this 5
+    // let diagonalD (ligne 96)
+    push constant 2
+    push local 1
+    push local 0
+    sub
+    call Math.multiply 2
+    pop this 6
+    // return (ligne 98)
+    push constant 0
+    return
+// method Ball.move
+function Ball.move 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do hide (ligne 109)
+    push pointer 0
+    call Ball.hide 1
+    pop temp 0
+    // if (ligne 111)
+    push this 4
+    push constant 0
+    lt
+    if-goto IF_TRUE2
+    goto IF_FALSE2
+    label IF_TRUE2
+    // let d (ligne 111)
+    push this 4
+    push this 5
+    add
+    pop this 4
+    goto IF_END2
+    label IF_FALSE2
+    // let d (ligne 113)
+    push this 4
+    push this 6
+    add
+    pop this 4
+    // if (ligne 115)
+    push this 9
+    if-goto IF_TRUE3
+    goto IF_FALSE3
+    label IF_TRUE3
+    // if (ligne 116)
+    push this 7
+    if-goto IF_TRUE4
+    goto IF_FALSE4
+    label IF_TRUE4
+    // let x (ligne 116)
+    push this 0
+    push constant 4
+    add
+    pop this 0
+    goto IF_END4
+    label IF_FALSE4
+    // let y (ligne 117)
+    push this 1
+    push constant 4
+    add
+    pop this 1
+    label IF_END4
+    goto IF_END3
+    label IF_FALSE3
+    // if (ligne 120)
+    push this 7
+    if-goto IF_TRUE5
+    goto IF_FALSE5
+    label IF_TRUE5
+    // let x (ligne 120)
+    push this 0
+    push constant 4
+    sub
+    pop this 0
+    goto IF_END5
+    label IF_FALSE5
+    // let y (ligne 121)
+    push this 1
+    push constant 4
+    sub
+    pop this 1
+    label IF_END5
+    label IF_END3
+    label IF_END2
+    // if (ligne 125)
+    push this 8
+    if-goto IF_TRUE6
+    goto IF_FALSE6
+    label IF_TRUE6
+    // if (ligne 126)
+    push this 7
+    if-goto IF_TRUE7
+    goto IF_FALSE7
+    label IF_TRUE7
+    // let y (ligne 126)
+    push this 1
+    push constant 4
+    add
+    pop this 1
+    goto IF_END7
+    label IF_FALSE7
+    // let x (ligne 127)
+    push this 0
+    push constant 4
+    add
+    pop this 0
+    label IF_END7
+    goto IF_END6
+    label IF_FALSE6
+    // if (ligne 130)
+    push this 7
+    if-goto IF_TRUE8
+    goto IF_FALSE8
+    label IF_TRUE8
+    // let y (ligne 130)
+    push this 1
+    push constant 4
+    sub
+    pop this 1
+    goto IF_END8
+    label IF_FALSE8
+    // let x (ligne 131)
+    push this 0
+    push constant 4
+    sub
+    pop this 0
+    label IF_END8
+    label IF_END6
+    // if (ligne 134)
+    push this 0
+    push this 10
+    gt
+    not
+    if-goto IF_TRUE9
+    goto IF_FALSE9
+    label IF_TRUE9
+    // let wall (ligne 135)
+    push constant 1
+    pop this 14
+    // let x (ligne 136)
+    push this 10
+    pop this 0
+    label IF_FALSE9
+    // if (ligne 138)
+    push this 0
+    push this 11
+    lt
+    not
+    if-goto IF_TRUE10
+    goto IF_FALSE10
+    label IF_TRUE10
+    // let wall (ligne 139)
+    push constant 2
+    pop this 14
+    // let x (ligne 140)
+    push this 11
+    pop this 0
+    label IF_FALSE10
+    // if (ligne 142)
+    push this 1
+    push this 12
+    gt
+    not
+    if-goto IF_TRUE11
+    goto IF_FALSE11
+    label IF_TRUE11
+    // let wall (ligne 143)
+    push constant 3
+    pop this 14
+    // let y (ligne 144)
+    push this 12
+    pop this 1
+    label IF_FALSE11
+    // if (ligne 146)
+    push this 1
+    push this 13
+    lt
+    not
+    if-goto IF_TRUE12
+    goto IF_FALSE12
+    label IF_TRUE12
+    // let wall (ligne 147)
+    push constant 4
+    pop this 14
+    // let y (ligne 148)
+    push this 13
+    pop this 1
+    label IF_FALSE12
+    // do show (ligne 151)
+    push pointer 0
+    call Ball.show 1
+    pop temp 0
+    // return (ligne 153)
+    push this 14
+    return
+// method Ball.bounce
+function Ball.bounce 5
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // let divLengthx (ligne 165)
+    push this 2
+    push constant 10
+    call Math.divide 2
+    pop local 2
+    // let divLengthy (ligne 166)
+    push this 3
+    push constant 10
+    call Math.divide 2
+    pop local 3
+    // if (ligne 167)
+    push argument 1
+    push constant 0
+    eq
+    if-goto IF_TRUE13
+    goto IF_FALSE13
+    label IF_TRUE13
+    // let factor (ligne 167)
+    push constant 10
+    pop local 4
+    goto IF_END13
+    label IF_FALSE13
+    // if (ligne 169)
+    push this 2
+    push constant 0
+    lt
+    not
+    push argument 1
+    push constant 1
+    eq
+    and
+    push this 2
+    push constant 0
+    lt
+    push argument 1
+    push constant 1
+    neg
+    eq
+    and
+    or
+    if-goto IF_TRUE14
+    goto IF_FALSE14
+    label IF_TRUE14
+    // let factor (ligne 170)
+    push constant 20
+    pop local 4
+    goto IF_END14
+    label IF_FALSE14
+    // let factor (ligne 172)
+    push constant 5
+    pop local 4
+    label IF_END14
+    label IF_END13
+    // if (ligne 175)
+    push this 14
+    push constant 1
+    eq
+    if-goto IF_TRUE15
+    goto IF_FALSE15
+    label IF_TRUE15
+    // let newx (ligne 176)
+    push constant 506
+    pop local 0
+    // let newy (ligne 177)
+    push local 3
+    push constant 50
+    neg
+    call Math.multiply 2
+    push local 2
+    call Math.divide 2
+    pop local 1
+    // let newy (ligne 178)
+    push this 1
+    push local 1
+    push local 4
+    call Math.multiply 2
+    add
+    pop local 1
+    goto IF_END15
+    label IF_FALSE15
+    // if (ligne 181)
+    push this 14
+    push constant 2
+    eq
+    if-goto IF_TRUE16
+    goto IF_FALSE16
+    label IF_TRUE16
+    // let newx (ligne 182)
+    push constant 0
+    pop local 0
+    // let newy (ligne 183)
+    push local 3
+    push constant 50
+    call Math.multiply 2
+    push local 2
+    call Math.divide 2
+    pop local 1
+    // let newy (ligne 184)
+    push this 1
+    push local 1
+    push local 4
+    call Math.multiply 2
+    add
+    pop local 1
+    goto IF_END16
+    label IF_FALSE16
+    // if (ligne 187)
+    push this 14
+    push constant 3
+    eq
+    if-goto IF_TRUE17
+    goto IF_FALSE17
+    label IF_TRUE17
+    // let newy (ligne 188)
+    push constant 250
+    pop local 1
+    // let newx (ligne 189)
+    push local 2
+    push constant 25
+    neg
+    call Math.multiply 2
+    push local 3
+    call Math.divide 2
+    pop local 0
+    // let newx (ligne 190)
+    push this 0
+    push local 0
+    push local 4
+    call Math.multiply 2
+    add
+    pop local 0
+    goto IF_END17
+    label IF_FALSE17
+    // let newy (ligne 193)
+    push constant 0
+    pop local 1
+    // let newx (ligne 194)
+    push local 2
+    push constant 25
+    call Math.multiply 2
+    push local 3
+    call Math.divide 2
+    pop local 0
+    // let newx (ligne 195)
+    push this 0
+    push local 0
+    push local 4
+    call Math.multiply 2
+    add
+    pop local 0
+    label IF_END17
+    label IF_END16
+    label IF_END15
+    // do setDestination (ligne 200)
+    push pointer 0
+    push local 0
+    push local 1
+    call Ball.setDestination 3
+    pop temp 0
+    // return (ligne 201)
+    push constant 0
+    return

@@ -1,0 +1,22 @@
+// Avant : LCL=300 ARG=400 THIS=3000 THAT=3010
+// Attendu : RAM[300]=10 RAM[402]=22 RAM[3006]=36 RAM[3015]=45 RAM[11]=51
+// puis 10+45-22+36+51 = 120 dans RAM[256], SP = 257
+push constant 10
+pop local 0
+push constant 22
+pop argument 2
+push constant 36
+pop this 6
+push constant 45
+pop that 5
+push constant 51
+pop temp 6
+push local 0
+push that 5
+add
+push argument 2
+sub
+push this 6
+add
+push temp 6
+add

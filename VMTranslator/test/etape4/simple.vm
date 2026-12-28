@@ -1,0 +1,13 @@
+// A lancer avec --noinit, comme si un appelant avait deja prepare la pile.
+// simple(a, b) = (a + b) - 1, avec deux variables locales
+function Simple.simple 2
+push argument 0
+push argument 1
+add
+pop local 1
+push local 1
+push constant 1
+sub
+push local 0
+add
+return

@@ -1,0 +1,16 @@
+// function Main.main
+function Main.main 1
+    // let game (ligne 10)
+    call SquareGame.new 0
+    pop local 0
+    // do run (ligne 11)
+    push local 0
+    call SquareGame.run 1
+    pop temp 0
+    // do dispose (ligne 12)
+    push local 0
+    call SquareGame.dispose 1
+    pop temp 0
+    // return (ligne 13)
+    push constant 0
+    return

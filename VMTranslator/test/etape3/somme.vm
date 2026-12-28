@@ -1,0 +1,16 @@
+// Avant : LCL=300 ARG=400 RAM[400]=n
+// Attendu : n + (n-1) + ... + 1 dans RAM[256], SP = 257 (n doit etre > 0)
+push constant 0
+pop local 0
+label BOUCLE
+push local 0
+push argument 0
+add
+pop local 0
+push argument 0
+push constant 1
+sub
+pop argument 0
+push argument 0
+if-goto BOUCLE
+push local 0

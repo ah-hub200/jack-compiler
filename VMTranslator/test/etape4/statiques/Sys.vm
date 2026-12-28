@@ -1,0 +1,14 @@
+// Attendu : RAM[261] = 6 - 8 = -2 et RAM[262] = 23 - 15 = 8, SP = 263
+function Sys.init 0
+push constant 6
+push constant 8
+call Un.set 2
+pop temp 0
+push constant 23
+push constant 15
+call Deux.set 2
+pop temp 0
+call Un.get 0
+call Deux.get 0
+label FIN
+goto FIN

@@ -1,0 +1,9 @@
+// Attendu : statique.3 = 111, statique.8 = 333
+// puis 333-111 = 222 dans RAM[256], SP = 257
+push constant 111
+push constant 333
+pop static 8
+pop static 3
+push static 8
+push static 3
+sub

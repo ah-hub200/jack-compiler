@@ -1,0 +1,13 @@
+// Un.vm et Deux.vm utilisent la meme etiquette BOUCLE.
+// Attendu : la variable Un.0 vaut 3, SP = 256
+push constant 0
+pop static 0
+label BOUCLE
+push static 0
+push constant 1
+add
+pop static 0
+push static 0
+push constant 3
+lt
+if-goto BOUCLE

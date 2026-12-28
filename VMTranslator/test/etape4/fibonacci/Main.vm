@@ -1,0 +1,19 @@
+// Fibonacci recursif : fibo(n) = n si n < 2, sinon fibo(n-1) + fibo(n-2)
+function Main.fibo 0
+push argument 0
+push constant 2
+lt
+if-goto PETIT_N
+push argument 0
+push constant 1
+sub
+call Main.fibo 1
+push argument 0
+push constant 2
+sub
+call Main.fibo 1
+add
+return
+label PETIT_N
+push argument 0
+return

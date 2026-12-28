@@ -1,0 +1,393 @@
+// constructor PongGame.new
+function PongGame.new 0
+    // this = un nouvel objet, avec une case par field
+    push constant 7
+    call Memory.alloc 1
+    pop pointer 0
+    // do clearScreen (ligne 24)
+    call Screen.clearScreen 0
+    pop temp 0
+    // let batWidth (ligne 25)
+    push constant 50
+    pop this 6
+    // let bat (ligne 26)
+    push constant 230
+    push constant 229
+    push this 6
+    push constant 7
+    call Bat.new 4
+    pop this 0
+    // let ball (ligne 27)
+    push constant 253
+    push constant 222
+    push constant 0
+    push constant 511
+    push constant 0
+    push constant 229
+    call Ball.new 6
+    pop this 1
+    // do setDestination (ligne 28)
+    push this 1
+    push constant 400
+    push constant 0
+    call Ball.setDestination 3
+    pop temp 0
+    // do drawRectangle (ligne 29)
+    push constant 0
+    push constant 238
+    push constant 511
+    push constant 240
+    call Screen.drawRectangle 4
+    pop temp 0
+    // do moveCursor (ligne 30)
+    push constant 22
+    push constant 0
+    call Output.moveCursor 2
+    pop temp 0
+    // do printString (ligne 31)
+    // chaîne de 8 caractères
+    push constant 8
+    call String.new 1
+    push constant 83
+    call String.appendChar 2
+    push constant 99
+    call String.appendChar 2
+    push constant 111
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 48
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    // let exit (ligne 33)
+    push constant 0
+    pop this 3
+    // let score (ligne 34)
+    push constant 0
+    pop this 4
+    // let wall (ligne 35)
+    push constant 0
+    pop this 2
+    // let lastWall (ligne 36)
+    push constant 0
+    pop this 5
+    // return (ligne 38)
+    push pointer 0
+    return
+// method PongGame.dispose
+function PongGame.dispose 0
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // do dispose (ligne 43)
+    push this 0
+    call Bat.dispose 1
+    pop temp 0
+    // do dispose (ligne 44)
+    push this 1
+    call Ball.dispose 1
+    pop temp 0
+    // do deAlloc (ligne 45)
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    // return (ligne 46)
+    push constant 0
+    return
+// function PongGame.newInstance
+function PongGame.newInstance 0
+    // let instance (ligne 51)
+    call PongGame.new 0
+    pop static 0
+    // return (ligne 52)
+    push constant 0
+    return
+// function PongGame.getInstance
+function PongGame.getInstance 0
+    // return (ligne 57)
+    push static 0
+    return
+// method PongGame.run
+function PongGame.run 1
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // while (ligne 65)
+    label WHILE_EXP1
+    push this 3
+    not
+    not
+    if-goto WHILE_END1
+    // while (ligne 67)
+    label WHILE_EXP2
+    push local 0
+    push constant 0
+    eq
+    push this 3
+    not
+    and
+    not
+    if-goto WHILE_END2
+    // let key (ligne 68)
+    call Keyboard.keyPressed 0
+    pop local 0
+    // do move (ligne 69)
+    push this 0
+    call Bat.move 1
+    pop temp 0
+    // do moveBall (ligne 70)
+    push pointer 0
+    call PongGame.moveBall 1
+    pop temp 0
+    // do wait (ligne 71)
+    push constant 50
+    call Sys.wait 1
+    pop temp 0
+    goto WHILE_EXP2
+    label WHILE_END2
+    // if (ligne 74)
+    push local 0
+    push constant 130
+    eq
+    if-goto IF_TRUE3
+    goto IF_FALSE3
+    label IF_TRUE3
+    // do setDirection (ligne 74)
+    push this 0
+    push constant 1
+    call Bat.setDirection 2
+    pop temp 0
+    goto IF_END3
+    label IF_FALSE3
+    // if (ligne 76)
+    push local 0
+    push constant 132
+    eq
+    if-goto IF_TRUE4
+    goto IF_FALSE4
+    label IF_TRUE4
+    // do setDirection (ligne 76)
+    push this 0
+    push constant 2
+    call Bat.setDirection 2
+    pop temp 0
+    goto IF_END4
+    label IF_FALSE4
+    // if (ligne 78)
+    push local 0
+    push constant 140
+    eq
+    if-goto IF_TRUE5
+    goto IF_FALSE5
+    label IF_TRUE5
+    // let exit (ligne 78)
+    push constant 0
+    not
+    pop this 3
+    label IF_FALSE5
+    label IF_END4
+    label IF_END3
+    // while (ligne 83)
+    label WHILE_EXP6
+    push local 0
+    push constant 0
+    eq
+    not
+    push this 3
+    not
+    and
+    not
+    if-goto WHILE_END6
+    // let key (ligne 84)
+    call Keyboard.keyPressed 0
+    pop local 0
+    // do move (ligne 85)
+    push this 0
+    call Bat.move 1
+    pop temp 0
+    // do moveBall (ligne 86)
+    push pointer 0
+    call PongGame.moveBall 1
+    pop temp 0
+    // do wait (ligne 87)
+    push constant 50
+    call Sys.wait 1
+    pop temp 0
+    goto WHILE_EXP6
+    label WHILE_END6
+    goto WHILE_EXP1
+    label WHILE_END1
+    // if (ligne 91)
+    push this 3
+    if-goto IF_TRUE7
+    goto IF_FALSE7
+    label IF_TRUE7
+    // do moveCursor (ligne 92)
+    push constant 10
+    push constant 27
+    call Output.moveCursor 2
+    pop temp 0
+    // do printString (ligne 93)
+    // chaîne de 9 caractères
+    push constant 9
+    call String.new 1
+    push constant 71
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 109
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 118
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    label IF_FALSE7
+    // return (ligne 96)
+    push constant 0
+    return
+// method PongGame.moveBall
+function PongGame.moveBall 5
+    // this = argument 0
+    push argument 0
+    pop pointer 0
+    // let wall (ligne 108)
+    push this 1
+    call Ball.move 1
+    pop this 2
+    // if (ligne 110)
+    push this 2
+    push constant 0
+    gt
+    push this 2
+    push this 5
+    eq
+    not
+    and
+    if-goto IF_TRUE8
+    goto IF_FALSE8
+    label IF_TRUE8
+    // let lastWall (ligne 111)
+    push this 2
+    pop this 5
+    // let bouncingDirection (ligne 112)
+    push constant 0
+    pop local 0
+    // let batLeft (ligne 113)
+    push this 0
+    call Bat.getLeft 1
+    pop local 1
+    // let batRight (ligne 114)
+    push this 0
+    call Bat.getRight 1
+    pop local 2
+    // let ballLeft (ligne 115)
+    push this 1
+    call Ball.getLeft 1
+    pop local 3
+    // let ballRight (ligne 116)
+    push this 1
+    call Ball.getRight 1
+    pop local 4
+    // if (ligne 118)
+    push this 2
+    push constant 4
+    eq
+    if-goto IF_TRUE9
+    goto IF_FALSE9
+    label IF_TRUE9
+    // let exit (ligne 119)
+    push local 1
+    push local 4
+    gt
+    push local 2
+    push local 3
+    lt
+    or
+    pop this 3
+    // if (ligne 120)
+    push this 3
+    not
+    if-goto IF_TRUE10
+    goto IF_FALSE10
+    label IF_TRUE10
+    // if (ligne 121)
+    push local 4
+    push local 1
+    push constant 10
+    add
+    lt
+    if-goto IF_TRUE11
+    goto IF_FALSE11
+    label IF_TRUE11
+    // let bouncingDirection (ligne 121)
+    push constant 1
+    neg
+    pop local 0
+    goto IF_END11
+    label IF_FALSE11
+    // if (ligne 123)
+    push local 3
+    push local 2
+    push constant 10
+    sub
+    gt
+    if-goto IF_TRUE12
+    goto IF_FALSE12
+    label IF_TRUE12
+    // let bouncingDirection (ligne 123)
+    push constant 1
+    pop local 0
+    label IF_FALSE12
+    label IF_END11
+    // let batWidth (ligne 126)
+    push this 6
+    push constant 2
+    sub
+    pop this 6
+    // do setWidth (ligne 127)
+    push this 0
+    push this 6
+    call Bat.setWidth 2
+    pop temp 0
+    // let score (ligne 128)
+    push this 4
+    push constant 1
+    add
+    pop this 4
+    // do moveCursor (ligne 129)
+    push constant 22
+    push constant 7
+    call Output.moveCursor 2
+    pop temp 0
+    // do printInt (ligne 130)
+    push this 4
+    call Output.printInt 1
+    pop temp 0
+    label IF_FALSE10
+    label IF_FALSE9
+    // do bounce (ligne 133)
+    push this 1
+    push local 0
+    call Ball.bounce 2
+    pop temp 0
+    label IF_FALSE8
+    // return (ligne 135)
+    push constant 0
+    return

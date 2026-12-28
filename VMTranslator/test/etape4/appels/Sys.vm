@@ -1,0 +1,42 @@
+// Appels imbriques. Attendu : temp 0 = 42 et temp 1 = 7.
+// THIS et THAT doivent rester 4000 et 5000 apres les appels.
+function Sys.init 0
+push constant 4000
+pop pointer 0
+push constant 5000
+pop pointer 1
+push constant 40
+call Sys.ajoute2 1
+pop temp 0
+call Sys.sept 0
+pop temp 1
+label FIN
+goto FIN
+
+// change THIS et THAT, et utilise ses propres variables locales
+function Sys.ajoute2 3
+push constant 1
+pop pointer 0
+push constant 2
+pop pointer 1
+push argument 0
+pop local 1
+push local 0
+push local 1
+push local 2
+add
+add
+call Sys.plus1 1
+call Sys.plus1 1
+return
+
+function Sys.plus1 0
+push argument 0
+push constant 1
+add
+return
+
+// aucun argument : le resultat prend la place de l'adresse de retour
+function Sys.sept 0
+push constant 7
+return
